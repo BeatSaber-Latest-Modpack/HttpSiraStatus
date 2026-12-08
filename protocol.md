@@ -138,6 +138,14 @@ Every WebSocket message has this shape.
 		"smallNotes": Boolean,
 		"proMode": Boolean,
 		"zenMode": Boolean,
+		"customModifiers": [ // Enabled custom modifiers registered through ModifiersCore (e.g. BeatLeader's BFS, BSF, GOLF). Empty when ModifiersCore is not installed.
+			{
+				"id": String, // Short modifier code, e.g. "BFS"
+				"name": String, // Display name
+				"multiplier": Number, // Score multiplier offset declared by the modifier (0.1 = +10%). Not included in `multiplier` above.
+			},
+			...
+		],
 	},
 	"playerSettings": {
 		"staticLights": Boolean, // true when environmentEffects is not "AllEffects"

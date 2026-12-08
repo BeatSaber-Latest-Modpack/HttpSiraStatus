@@ -1,4 +1,6 @@
 ﻿using HttpSiraStatus.Enums;
+using HttpSiraStatus.Models;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace HttpSiraStatus.Interfaces
@@ -60,6 +62,7 @@ namespace HttpSiraStatus.Interfaces
         string modSongSpeed { get; }
         bool modStrictAngles { get; }
         bool modZenMode { get; }
+        IReadOnlyList<CustomModifierInfo> customModifiers { get; }
         bool multiplayer { get; }
         int multiplier { get; }
         float multiplierProgress { get; }

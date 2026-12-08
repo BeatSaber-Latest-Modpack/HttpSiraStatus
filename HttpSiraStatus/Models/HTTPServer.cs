@@ -34,7 +34,9 @@ namespace HttpSiraStatus.Models
                 var stringifiedStatus = Encoding.UTF8.GetBytes(this._statusManager.StatusJSON.ToString());
 
                 res.ContentLength64 = stringifiedStatus.Length;
-                res.Close(stringifiedStatus, false);
+                // Write synchronously: the server closes the response as soon as this handler returns, which would cut off an
+                // async write. During a map the status includes the base64 cover, so it is large enough to always lose that race.
+                res.Close(stringifiedStatus, true);
 
                 return;
             }
