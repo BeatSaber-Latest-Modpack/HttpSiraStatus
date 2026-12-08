@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet('1.40.8', '1.44.1')]
+    [ValidateSet('1.40.8', '1.44.1', '1.46.0')]
     [string]$GameVersion,
 
     [string]$VersionsPath = (Join-Path $PSScriptRoot '..\versions.json'),
