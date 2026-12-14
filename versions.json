@@ -14,7 +14,7 @@
     },
     {
       "game_version": "1.46.0",
-      "mod_version": "16.0.0",
+      "mod_version": "16.0.0+modpack.1",
       "bsipa": "^4.3.6",
       "sirautil": "^3.2.0"
     }
