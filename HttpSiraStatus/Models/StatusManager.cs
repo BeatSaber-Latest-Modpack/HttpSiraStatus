@@ -165,18 +165,26 @@ namespace HttpSiraStatus.Models
             if (item.Kind == SendKind.Message) {
                 var dropped = Interlocked.Increment(ref this._droppedMessages);
                 this.JsonPool.Despawn(item.Message);
-                if (dropped == 1 || dropped % 1000 == 0) {
+                if (IsPowerOfTen(dropped)) {
                     Plugin.Logger.Warn($"Send queue is full. Dropped {dropped} messages.");
                 }
             }
             else {
                 var dropped = Interlocked.Increment(ref this._droppedBeatmapEvents);
-                if (dropped == 1 || dropped % 1000 == 0) {
+                if (IsPowerOfTen(dropped)) {
                     Plugin.Logger.Warn($"Send queue is full. Dropped {dropped} beatmap events.");
                 }
             }
 
             return false;
+        }
+
+        private static bool IsPowerOfTen(long value)
+        {
+            while (value >= 10 && value % 10 == 0) {
+                value /= 10;
+            }
+            return value == 1;
         }
 
         private void UpdateAll()
