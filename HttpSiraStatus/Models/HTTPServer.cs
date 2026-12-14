@@ -34,7 +34,7 @@ namespace HttpSiraStatus.Models
                 var stringifiedStatus = Encoding.UTF8.GetBytes(this._statusManager.StatusJSON.ToString());
 
                 res.ContentLength64 = stringifiedStatus.Length;
-                res.Close(stringifiedStatus, false);
+                res.Close(stringifiedStatus, true);
 
                 return;
             }
