@@ -738,6 +738,7 @@ namespace HttpSiraStatus.Models
             this._gameStatus.modSmallNotes = this._gameplayModifiers.smallCubes;
             this._gameStatus.modProMode = this._gameplayModifiers.proMode;
             this._gameStatus.modZenMode = this._gameplayModifiers.zenMode;
+            this._gameStatus.customModifiers = CustomModifiersReader.GetEnabledModifiers();
 
             this._gameStatus.staticLights = (beatmapKey.difficulty == BeatmapDifficulty.ExpertPlus ? playerSettings.environmentEffectsFilterExpertPlusPreset : playerSettings.environmentEffectsFilterDefaultPreset) != EnvironmentEffectsFilterPreset.AllEffects;
             this._gameStatus.leftHanded = playerSettings.leftHanded;

@@ -347,6 +347,16 @@ namespace HttpSiraStatus.Models
             modJSON["smallNotes"] = this._gameStatus.modSmallNotes;
             modJSON["proMode"] = this._gameStatus.modProMode;
             modJSON["zenMode"] = this._gameStatus.modZenMode;
+
+            var customModifiersJSON = new JSONArray();
+            foreach (var modifier in this._gameStatus.customModifiers) {
+                var modifierJSON = new JSONObject();
+                modifierJSON["id"] = modifier.Id;
+                modifierJSON["name"] = modifier.Name;
+                modifierJSON["multiplier"] = modifier.Multiplier;
+                customModifiersJSON.Add(modifierJSON);
+            }
+            modJSON["customModifiers"] = customModifiersJSON;
         }
 
         private void UpdatePlayerSettingsJSON()

@@ -1,6 +1,7 @@
 using HttpSiraStatus.Enums;
 using HttpSiraStatus.Interfaces;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace HttpSiraStatus.Models
@@ -89,6 +90,7 @@ namespace HttpSiraStatus.Models
         public bool modSmallNotes { get; internal set; } = false;
         public bool modProMode { get; internal set; } = false;
         public bool modZenMode { get; internal set; } = false;
+        public IReadOnlyList<CustomModifierInfo> customModifiers { get; internal set; } = Array.Empty<CustomModifierInfo>();
 
         // Player settings
         public bool staticLights { get; internal set; } = false;
